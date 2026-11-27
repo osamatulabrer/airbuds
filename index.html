@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroPods Pro ANC - প্রিমিয়াম ওয়্যারলেস এয়ারবাডস</title>
+    
+    <!-- Google Font: Hind Siliguri (বাংলার জন্য সেরা ও আধুনিক ফন্ট) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#0B0F19',
+                        brandCard: '#131A2A',
+                        brandAccent: '#FED921', // হাই-কনভার্সন গোল্ডেন ইয়েলো CTA
+                        brandCyan: '#06B6D4',   // টেক অ্যাকসেন্ট
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F8FAFC;
+        }
+        .glow-effect {
+            box-shadow: 0 0 35px rgba(254, 217, 33, 0.25);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brandAccent selection:text-brandDark">
+
+    <!-- টপ আর্জেন্সি বার -->
+    <div class="bg-brandAccent text-brandDark text-center py-2 px-4 text-sm md:text-base font-bold">
+        ⚡ ফ্ল্যাশ সেল! আজ অর্ডার করলেই পাচ্ছেন ৩৫% ছাড় — অফার শেষ হতে বাকি: 
+        <span id="countdown" class="bg-brandDark text-brandAccent px-2 py-0.5 rounded ml-1 font-mono">02:45:00</span>
+    </div>
+
+    <!-- নেভিগেশন-মুক্ত মিনিমাল হেডার -->
+    <header class="border-b border-slate-800/80 sticky top-0 z-50 bg-brandDark/90 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tight flex items-center gap-2">
+                <span class="bg-brandAccent text-brandDark w-8 h-8 rounded-lg flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-headphones"></i>
+                </span>
+                <span id="ui-brand-name">লোড হচ্ছে...</span>
+            </a>
+            <a href="#order-section" class="bg-brandAccent hover:bg-yellow-400 text-brandDark font-bold px-5 py-2 rounded-full text-sm md:text-base transition transform hover:scale-105">
+                এখনই অর্ডার করুন <i class="fa-solid fa-arrow-down ml-1"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- ১. হিরো সেকশন -->
+   <section class="py-12 md:py-20 px-4 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+            <div class="space-y-6 text-center md:text-left">
+                <span class="inline-block bg-cyan-500/10 border border-cyan-500/30 text-brandCyan text-sm font-semibold px-4 py-1.5 rounded-full">
+                    🔥 বাংলাদেশের সেরা বাজেট ANC এয়ারবাডস
+                </span>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight text-white">
+                    বাইরের কোলাহল ভুলে ডুবে যান <span class="text-brandAccent">ক্রিস্টাল ক্লিয়ার</span> সাউন্ডের জগতে!
+                </h1>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    <strong id="ui-product-name" class="text-white">...</strong> দিচ্ছে অ্যাক্টিভ নয়েজ ক্যান্সেলেশন, এক চার্জে ৩০ ঘণ্টা ব্যাকআপ এবং গেমিংয়ের জন্য সুপার-ফাস্ট লো ল্যাটেন্সি মোড।
+                </p>
+
+                <div class="bg-brandCard border border-slate-800 p-4 rounded-2xl inline-flex items-center gap-4">
+                    <div>
+                        <span class="text-slate-400 text-sm block">রেগুলার প্রাইস</span>
+                        <del id="ui-regular-price" class="text-red-400 text-xl font-semibold">...</del>
+                    </div>
+                    <div class="h-10 w-[1px] bg-slate-700"></div>
+                    <div>
+                        <span class="text-brandCyan text-sm block font-semibold">আজকের অফার প্রাইস</span>
+                        <span id="ui-offer-price" class="text-brandAccent text-3xl font-bold">...</span>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <a href="#order-section" class="glow-effect w-full md:w-auto inline-flex items-center justify-center gap-3 bg-brandAccent hover:bg-yellow-400 text-brandDark font-bold text-xl px-8 py-4 rounded-xl transition transform hover:-translate-y-1">
+                        <i class="fa-solid fa-cart-shopping"></i> ক্যাশ অন ডেলিভারিতে অর্ডার করুন
+                    </a>
+                    <p class="text-slate-400 text-sm mt-3">
+                        <i class="fa-solid fa-shield-halved text-green-400 mr-1"></i> অগ্রিম কোনো টাকা ছাড়াই প্রোডাক্ট হাতে পেয়ে পেমেন্ট করুন
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center">
+                <div class="bg-gradient-to-tr from-cyan-500/20 to-yellow-500/10 rounded-3xl p-6 border border-slate-800 max-w-md w-full text-center">
+                    <img id="ui-hero-img" src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-72 object-cover rounded-2xl mb-4 shadow-lg">
+                    <div class="flex justify-center gap-3 text-sm text-slate-300">
+                        <span class="bg-brandDark px-3 py-1 rounded-full border border-slate-700">🔋 ৩০ ঘণ্টা ব্যাকআপ</span>
+                        <span class="bg-brandDark px-3 py-1 rounded-full border border-slate-700">💧 ওয়াটারপ্রুফ IPX5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ২. মূল ফিচার ও বেনিফিট সেকশন -->
+    <section class="py-14 bg-brandCard/50 border-y border-slate-800/80 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl md:text-4xl font-bold mb-3">কেন <span class="text-brandAccent">AeroPods Pro</span> সবার সেরা পছন্দ?</h2>
+                <p class="text-slate-400">সাধারণ এয়ারবাডসের চেয়ে এটি কেন আলাদা এবং আপনার দৈনন্দিন ব্যবহারে কী কী সুবিধা দেবে</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- ফিচার ১ -->
+                <div class="bg-brandCard p-6 rounded-2xl border border-slate-800 hover:border-brandCyan/50 transition">
+                    <div class="w-12 h-12 bg-cyan-500/10 text-brandCyan rounded-xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-volume-xmark"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">অ্যাক্টিভ নয়েজ ক্যান্সেলেশন (ANC)</h3>
+                    <p class="text-slate-400 text-base">রাস্তার জ্যাম বা বাইরের কোলাহল কমিয়ে দেয় ৩৫ ডেসিবেল পর্যন্ত, ফলে কথা বলা ও গান শোনা হয় একদম পরিষ্কার।</p>
+                </div>
+
+                <!-- ফিচার ২ -->
+                <div class="bg-brandCard p-6 rounded-2xl border border-slate-800 hover:border-brandCyan/50 transition">
+                    <div class="w-12 h-12 bg-yellow-500/10 text-brandAccent rounded-xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-battery-full"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">৩০ ঘণ্টার লং ব্যাটারি ব্যাকআপ</h3>
+                    <p class="text-slate-400 text-base">একবার ফুল চার্জে বাডস চলবে টানা ৬ ঘণ্টা এবং চার্জিং কেসসহ মোট ৩০ ঘণ্টা। মাত্র ১০ মিনিট চার্জে ২ ঘণ্টা ব্যাকআপ!</p>
+                </div>
+
+                <!-- ফিচার ৩ -->
+                <div class="bg-brandCard p-6 rounded-2xl border border-slate-800 hover:border-brandCyan/50 transition">
+                    <div class="w-12 h-12 bg-green-500/10 text-green-400 rounded-xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">গেমিং লো-ল্যাটেন্সি মোড</h3>
+                    <p class="text-slate-400 text-base">PUBG বা Free Fire খেলার সময় সাউন্ডে কোনো ডিলে হবে না। প্রতিটি ফুটস্টেপ শুনতে পাবেন নিখুঁতভাবে।</p>
+                </div>
+
+                <!-- ফিচার ৪ -->
+                <div class="bg-brandCard p-6 rounded-2xl border border-slate-800 hover:border-brandCyan/50 transition">
+                    <div class="w-12 h-12 bg-purple-500/10 text-purple-400 rounded-xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">কোয়াড মাইক ENC কলিং</h3>
+                    <p class="text-slate-400 text-base">৪টি বিল্ট-ইন মাইক্রোফোন থাকায় বাতাস বা গাড়ির শব্দের মধ্যেও অপর পাশের মানুষ আপনার কথা স্পষ্ট শুনতে পাবেন।</p>
+                </div>
+
+                <!-- ফিচার ৫ -->
+                <div class="bg-brandCard p-6 rounded-2xl border border-slate-800 hover:border-brandCyan/50 transition">
+                    <div class="w-12 h-12 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">IPX5 ঘাম ও পানি প্রতিরোধী</h3>
+                    <p class="text-slate-400 text-base">জিম করা, দৌড়ানো কিংবা হালকা বৃষ্টিতে ভিজলেও এয়ারবাডসের কোনো ক্ষতি হবে না।</p>
+                </div>
+
+                <!-- ফিচার ৬ -->
+                <div class="bg-brandCard p-6 rounded-2xl border border-slate-800 hover:border-brandCyan/50 transition">
+                    <div class="w-12 h-12 bg-pink-500/10 text-pink-400 rounded-xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-brands fa-bluetooth-b"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">ব্লুটুথ ৫.৩ ইনস্ট্যান্ট পেয়ারিং</h3>
+                    <p class="text-slate-400 text-base">কেসের ঢাকনা খোলার সাথে সাথেই Android এবং iPhone-এর সাথে স্বয়ংক্রিয়ভাবে কানেক্ট হয়ে যায়।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ৩. কাস্টমার রিভিউ (Social Proof) -->
+    <section class="py-14 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl md:text-4xl font-bold text-center mb-10">আমাদের সম্মানিত কাস্টমারদের মতামত</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-brandCard p-6 rounded-2xl border border-slate-800">
+                    <div class="text-brandAccent mb-2">★★★★★</div>
+                    <p class="text-slate-300 mb-4">"এই বাজেটে এত ভালো বেস (Bass) আর নয়েজ ক্যান্সেলেশন পাব ভাবিনি। চার্জ ব্যাকআপ আসলেই অসাধারণ!"</p>
+                    <div class="font-bold text-white">— তানভীর আহমেদ, উত্তরা, ঢাকা</div>
+                </div>
+                <div class="bg-brandCard p-6 rounded-2xl border border-slate-800">
+                    <div class="text-brandAccent mb-2">★★★★★</div>
+                    <p class="text-slate-300 mb-4">"বাইক চালানোর সময় কথা বলার জন্য নিয়েছিলাম। কল কোয়ালিটি একদম ক্লিয়ার, ডেলিভারিও পেয়েছি ২ দিনে।"</p>
+                    <div class="font-bold text-white">— রাশেদুল ইসলাম, চট্টগ্রাম</div>
+                </div>
+                <div class="bg-brandCard p-6 rounded-2xl border border-slate-800">
+                    <div class="text-brandAccent mb-2">★★★★★</div>
+                    <p class="text-slate-300 mb-4">"প্রোডাক্ট হাতে পেয়ে চেক করে তারপর টাকা দিয়েছি। বিল্ড কোয়ালিটি অনেক প্রিমিয়াম, কানেও খুব আরামদায়ক।"</p>
+                    <div class="font-bold text-white">— সাদিয়া আফরিন, মিরপুর, ঢাকা</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ৪. FAQ সেকশন -->
+    <section class="py-12 bg-brandCard/40 border-t border-slate-800 px-4">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</h2>
+            <div class="space-y-4">
+                <details class="bg-brandCard p-5 rounded-xl border border-slate-800 cursor-pointer group" open>
+                    <summary class="font-bold text-lg flex justify-between items-center">
+                        অর্ডার করার পর কতদিনের মধ্যে প্রোডাক্ট পাব?
+                        <span class="text-brandAccent">+</span>
+                    </summary>
+                    <p class="text-slate-400 mt-3">ঢাকার ভেতরে ২৪ থেকে ৪৮ ঘণ্টার মধ্যে এবং ঢাকার বাইরে সারা বাংলাদেশে ২ থেকে ৩ দিনের মধ্যে হোম ডেলিভারি পাবেন।</p>
+                </details>
+                <details class="bg-brandCard p-5 rounded-xl border border-slate-800 cursor-pointer">
+                    <summary class="font-bold text-lg flex justify-between items-center">
+                        কোনো ওয়ারেন্টি আছে কি?
+                        <span class="text-brandAccent">+</span>
+                    </summary>
+                    <p class="text-slate-400 mt-3">জ্বী, প্রোডাক্টটিতে পাচ্ছেন ৬ মাসের অফিসিয়াল রিপ্লেসমেন্ট ওয়ারেন্টি এবং ডেলিভারি ম্যানের সামনে চেক করে নেওয়ার সুবিধা।</p>
+                </details>
+                <details class="bg-brandCard p-5 rounded-xl border border-slate-800 cursor-pointer">
+                    <summary class="font-bold text-lg flex justify-between items-center">
+                        বক্সের ভেতরে কী কী থাকবে?
+                        <span class="text-brandAccent">+</span>
+                    </summary>
+                    <p class="text-slate-400 mt-3">একজোড়া AeroPods Pro এয়ারবাডস, চার্জিং কেস, Type-C ফাস্ট চার্জিং কেবল, ৩ সাইজের এক্সট্রা ইয়ার টিপস এবং ইউজার ম্যানুয়াল।</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ৫. ওয়ান-পেজ চেকআউট / অর্ডার ফর্ম -->
+   <section id="order-section" class="py-16 px-4">
+        <div class="max-w-4xl mx-auto bg-brandCard border-2 border-brandAccent/60 rounded-3xl p-6 md:p-10 shadow-2xl">
+            <div class="text-center mb-8">
+                <span class="bg-red-500/20 text-red-400 border border-red-500/30 px-4 py-1 rounded-full text-sm font-semibold">
+                    স্টক সীমিত! মাত্র <span id="ui-stock">...</span>টি প্রোডাক্ট অবশিষ্ট আছে
+                </span>
+                <h2 class="text-2xl md:text-4xl font-bold mt-3">অর্ডার করতে নিচের ফর্মটি পূরণ করুন</h2>
+                <p class="text-slate-400 mt-1">কোনো অগ্রিম টাকা লাগবে না, প্রোডাক্ট হাতে পেয়ে ডেলিভারি ম্যানকে টাকা দেবেন</p>
+            </div>
+
+            <form id="checkout-form" class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold border-b border-slate-700 pb-2 text-brandAccent">১. আপনার ঠিকানা দিন</h3>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">আপনার পূর্ণ নাম *</label>
+                        <input type="text" id="customerName" required placeholder="যেমন: মোঃ আরিফুল ইসলাম" class="w-full bg-brandDark border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brandAccent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">মোবাইল নম্বর (১১ ডিজিট) *</label>
+                        <input type="tel" id="customerPhone" required pattern="01[3-9][0-9]{8}" placeholder="যেমন: 017XXXXXXXX" class="w-full bg-brandDark border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brandAccent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">সম্পূর্ণ ডেলিভারি ঠিকানা *</label>
+                        <textarea id="customerAddress" rows="3" required placeholder="বাসা নং, রোড নং, এলাকা, থানা ও জেলার নাম লিখুন" class="w-full bg-brandDark border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brandAccent"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">ডেলিভারি এরিয়া সিলেক্ট করুন *</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="shipping" value="inside" checked class="peer hidden" onchange="calculateTotal()">
+                                <div class="border border-slate-700 bg-brandDark peer-checked:border-brandAccent peer-checked:bg-yellow-500/10 rounded-xl p-3 text-center transition">
+                                    <div class="font-bold">ঢাকার ভেতরে</div>
+                                    <div class="text-sm text-brandAccent">চার্জ: <span id="ui-inside-charge">...</span></div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="shipping" value="outside" class="peer hidden" onchange="calculateTotal()">
+                                <div class="border border-slate-700 bg-brandDark peer-checked:border-brandAccent peer-checked:bg-yellow-500/10 rounded-xl p-3 text-center transition">
+                                    <div class="font-bold">ঢাকার বাইরে</div>
+                                    <div class="text-sm text-brandAccent">চার্জ: <span id="ui-outside-charge">...</span></div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-5 bg-brandDark p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-bold border-b border-slate-700 pb-2 text-brandAccent">২. আপনার অর্ডার সামারি</h3>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">কালার পছন্দ করুন:</label>
+                            <div class="flex gap-3">
+                                <label class="cursor-pointer flex-1">
+                                    <input type="radio" name="color" value="Midnight Black" checked class="peer hidden">
+                                    <div class="border border-slate-700 peer-checked:border-brandCyan peer-checked:bg-cyan-500/10 rounded-lg py-2 px-3 text-center text-sm font-semibold">কালো (Black)</div>
+                                </label>
+                                <label class="cursor-pointer flex-1">
+                                    <input type="radio" name="color" value="Pearl White" class="peer hidden">
+                                    <div class="border border-slate-700 peer-checked:border-brandCyan peer-checked:bg-cyan-500/10 rounded-lg py-2 px-3 text-center text-sm font-semibold">সাদা (White)</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                            <span class="font-medium">পরিমাণ (পিস):</span>
+                            <div class="flex items-center gap-3 bg-brandCard px-3 py-1.5 rounded-lg border border-slate-700">
+                                <button type="button" onclick="updateQty(-1)" class="w-7 h-7 bg-slate-700 hover:bg-slate-600 rounded font-bold">-</button>
+                                <span id="qty-display" class="font-bold text-lg w-6 text-center">1</span>
+                                <button type="button" onclick="updateQty(1)" class="w-7 h-7 bg-slate-700 hover:bg-slate-600 rounded font-bold">+</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-sm md:text-base">
+                            <div class="flex justify-between text-slate-300">
+                                <span>প্রোডাক্টের দাম (<span id="ui-unit-price">...</span> × <span id="summary-qty">১</span>)</span>
+                                <span id="subtotal-price" class="font-semibold">...</span>
+                            </div>
+                            <div class="flex justify-between text-slate-300">
+                                <span>ডেলিভারি চার্জ</span>
+                                <span id="shipping-price" class="font-semibold">...</span>
+                            </div>
+                            <div class="border-t border-slate-700 pt-3 flex justify-between text-xl font-bold text-brandAccent">
+                                <span>সর্বমোট বিল:</span>
+                                <span id="total-price">...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" id="submit-btn" class="w-full bg-brandAccent hover:bg-yellow-400 text-brandDark font-bold text-lg py-4 rounded-xl shadow-lg transition">
+                            <i class="fa-solid fa-check-circle"></i> অর্ডার কনফার্ম করুন
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div id="success-message" class="hidden text-center py-8 space-y-4">
+                <div class="w-16 h-16 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center text-3xl mx-auto">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-green-400">ধন্যবাদ! আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে।</h3>
+                <p class="text-slate-300 max-w-md mx-auto" id="order-receipt"></p>
+                <button onclick="location.reload()" class="bg-slate-700 hover:bg-slate-600 text-white px-6 py-2 rounded-lg text-sm">নতুন অর্ডার করুন</button>
+            </div>
+        </div>
+    </section>
+    <!-- ফুটার -->
+    <footer class="border-t border-slate-800 py-8 px-4 text-center text-slate-400 text-sm">
+        <p class="font-bold text-white text-base mb-1">গ্যাজেটজোন বাংলাদেশ (GadgetZone BD)</p>
+        <p>যেকোনো প্রয়োজনে কল করুন: <a href="tel:01917692958" class="text-brandAccent font-semibold">01917-692958</a> (সকাল ১০টা - রাত ১০টা)</p>
+        <p class="mt-3 text-xs text-slate-500">© ২০২৬ সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
+
+    <!-- ফ্লোটিং হোয়াটসঅ্যাপ বাটন -->
+    <a href="https://wa.me/8801917692958" target="_blank" class="fixed bottom-5 right-5 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-xl z-50 transition transform hover:scale-110" title="হোয়াটসঅ্যাপে মেসেজ দিন">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript Logic -->
+   <script>
+        // ১. এখানে আপনার Google Apps Script Web App URL-টি বসান:
+        const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwmoA5p5tqNFCl53ZJrolPt82GTwhCP53hK2JEPhce2jTjbw-7vKijzxGSHF6fhCTYeYg/exec";
+
+        let storeData = {
+            brandName: "গ্যাজেটজোন",
+            productName: "AeroPods Pro ANC",
+            regularPrice: 1950,
+            offerPrice: 1250,
+            insideDhaka: 60,
+            outsideDhaka: 120,
+            heroImage: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
+            stock: 11,
+            phone: "01917692958"
+        };
+
+        let quantity = 1;
+
+        function toBanglaNumber(num) {
+            const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return Number(num).toLocaleString('en-US').replace(/\d/g, d => banglaDigits[d]);
+        }
+
+      function renderStoreData() {
+            document.title = `${storeData.productName} - ${storeData.brandName}`;
+            document.getElementById('ui-brand-name').innerText = storeData.brandName;
+            document.getElementById('ui-product-name').innerText = storeData.productName;
+            document.getElementById('ui-regular-price').innerText = toBanglaNumber(storeData.regularPrice) + ' ৳';
+            document.getElementById('ui-offer-price').innerText = toBanglaNumber(storeData.offerPrice) + ' ৳';
+            document.getElementById('ui-unit-price').innerText = toBanglaNumber(storeData.offerPrice);
+            document.getElementById('ui-hero-img').src = storeData.heroImage;
+            document.getElementById('ui-inside-charge').innerText = toBanglaNumber(storeData.insideDhaka) + ' ৳';
+            document.getElementById('ui-outside-charge').innerText = toBanglaNumber(storeData.outsideDhaka) + ' ৳';
+
+            const currentStock = Number(storeData.stock) || 0;
+            const stockEl = document.getElementById('ui-stock');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (currentStock <= 0) {
+                // ১. স্টক ব্যাজের লেখা পরিবর্তন
+                stockEl.parentElement.innerHTML = '❌ দুঃখিত! বর্তমানে প্রোডাক্টটির স্টক শেষ';
+                
+                // ২. অর্ডার সাবমিট বাটন ডিজেবল ও স্টাইল পরিবর্তন
+                submitBtn.disabled = true;
+                submitBtn.className = "w-full bg-slate-700 text-red-400 border border-red-500/40 font-bold text-lg py-4 rounded-xl cursor-not-allowed flex items-center justify-center gap-2";
+                submitBtn.innerHTML = '<i class="fa-solid fa-ban"></i> স্টক শেষ (Stock Out)';
+            } else {
+                // স্টক থাকলে স্বাভাবিক অবস্থা বজায় রাখা
+                stockEl.innerText = toBanglaNumber(currentStock);
+                submitBtn.disabled = false;
+                submitBtn.className = "w-full bg-brandAccent hover:bg-yellow-400 text-brandDark font-bold text-lg py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2";
+                submitBtn.innerHTML = '<i class="fa-solid fa-check-circle"></i> অর্ডার কনফার্ম করুন';
+            }
+
+            calculateTotal();
+        }
+
+        async function loadFromGoogleSheet() {
+            renderStoreData();
+            if (!SHEET_API_URL.startsWith("http")) return;
+            try {
+                const response = await fetch(SHEET_API_URL);
+                const liveData = await response.json();
+                storeData = { ...storeData, ...liveData };
+                renderStoreData();
+            } catch (error) {
+                console.error("ডাটা লোড এরর:", error);
+            }
+        }
+function updateQty(change) {
+            const maxStock = Number(storeData.stock) || 1;
+            if (maxStock <= 0) return;
+
+            quantity = Math.max(1, Math.min(maxStock, quantity + change));
+            document.getElementById('qty-display').innerText = quantity;
+            document.getElementById('summary-qty').innerText = toBanglaNumber(quantity);
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const area = document.querySelector('input[name="shipping"]:checked').value;
+            const shipping = area === "inside" ? Number(storeData.insideDhaka) : Number(storeData.outsideDhaka);
+            const subtotal = Number(storeData.offerPrice) * quantity;
+            const total = subtotal + shipping;
+
+            document.getElementById('subtotal-price').innerText = toBanglaNumber(subtotal) + ' ৳';
+            document.getElementById('shipping-price').innerText = toBanglaNumber(shipping) + ' ৳';
+            document.getElementById('total-price').innerText = toBanglaNumber(total) + ' ৳';
+        }
+
+        // কাউন্টডাউন টাইমার
+        let timeLeft = 2 * 3600 + 45 * 60;
+        setInterval(() => {
+            if (timeLeft <= 0) return;
+            timeLeft--;
+            const h = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+            const m = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+            const s = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('countdown').innerText = `${h}:${m}:${s}`;
+        }, 1000);
+
+       
+      // ফর্ম সাবমিশন (সরাসরি Google Sheet-এর Orders ট্যাবে সেভ হবে)
+        document.getElementById('checkout-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> অর্ডার সেভ হচ্ছে...';
+
+            const area = document.querySelector('input[name="shipping"]:checked').value;
+            const shipping = area === "inside" ? Number(storeData.insideDhaka) : Number(storeData.outsideDhaka);
+            const total = (Number(storeData.offerPrice) * quantity) + shipping;
+
+            const orderData = {
+                product: storeData.productName,
+                color: document.querySelector('input[name="color"]:checked').value,
+                quantity: quantity,
+                totalAmount: total,
+                customerName: document.getElementById('customerName').value,
+                customerPhone: document.getElementById('customerPhone').value,
+                customerAddress: document.getElementById('customerAddress').value,
+                deliveryArea: area === "inside" ? "ঢাকার ভেতরে" : "ঢাকার বাইরে"
+            };
+
+            try {
+                // Google Apps Script-এ CORS ঝামেলা এড়াতে 'no-cors' ও text/plain ব্যবহার করা নিরাপদ
+                await fetch(SHEET_API_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(orderData)
+                });
+
+                // ফর্ম হাইড করে কনফার্মেশন মেসেজ দেখানো
+                document.getElementById('checkout-form').classList.add('hidden');
+                document.getElementById('success-message').classList.remove('hidden');
+                document.getElementById('order-receipt').innerText = 
+                    `প্রিয় ${orderData.customerName}, আপনার ${toBanglaNumber(orderData.quantity)}টি ${orderData.product} অর্ডারের সর্বমোট বিল ${toBanglaNumber(orderData.totalAmount)} টাকা। শীঘ্রই আমাদের প্রতিনিধি ${orderData.customerPhone} নম্বরে কল করবেন।`;
+
+            } catch (error) {
+                alert("দুঃখিত, অর্ডার সাবমিট করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-check-circle"></i> অর্ডার কনফার্ম করুন';
+            }
+        });
+
+        loadFromGoogleSheet();
+    </script>
+</body>
+</html>
